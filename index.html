@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Gym</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0f0f0f;
+            color: white;
+        }
+
+        /* Navbar */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: #111;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #ff4d4d;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff4d4d;
+        }
+
+        /* Hero */
+
+        .hero {
+            height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), url("https://images.unsplash.com/photo-1554284126-aa88f22d8b74");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h2 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            color: #ff4d4d;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #ff4d4d;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: #ff1a1a;
+        }
+
+        /* Section */
+
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 50px;
+            color: #ff4d4d;
+        }
+
+        /* Programs */
+
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1b1b1b;
+            padding: 30px;
+            border-radius: 15px;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(255, 77, 77, 0.5);
+        }
+
+        /* Trainers */
+
+        .trainers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .trainer img {
+            width: 100%;
+            border-radius: 15px;
+        }
+
+        .trainer {
+            text-align: center;
+        }
+
+        /* Pricing */
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .price-card {
+            background: #1b1b1b;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .price-card:hover {
+            transform: scale(1.05);
+            border: 2px solid #ff4d4d;
+        }
+
+        /* Counter */
+
+        .counter-section {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            background: #111;
+        }
+
+        .counter {
+            font-size: 45px;
+            color: #ff4d4d;
+        }
+
+        /* Contact */
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111;
+            margin-top: 40px;
+        }
+
+        /* Animations */
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h1>Ankit Gym</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#trainers">Trainers</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+        <div>
+            <h2>Build Your <span>Dream Body</span></h2>
+            <p>Train hard. Stay fit. Live strong.</p>
+            <br>
+            <button class="btn">Join Now</button>
+        </div>
+    </section>
+
+    <!-- Programs -->
+
+    <section id="programs">
+        <h2 class="section-title hidden">Programs</h2>
+
+        <div class="programs">
+
+            <div class="card hidden">
+                <h3>Weight Training</h3>
+                <p>Build muscle and strength with professional equipment.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Cardio Training</h3>
+                <p>Improve stamina and burn fat with cardio sessions.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Personal Trainer</h3>
+                <p>Get a customized workout plan from expert trainers.</p>
+            </div>
+
+            <div class="card hidden">
+                <h3>Yoga</h3>
+                <p>Improve flexibility and mental strength.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Counters -->
+
+    <section class="counter-section">
+
+        <div>
+            <h2 class="counter" data-target="1200">0</h2>
+            <p>Members</p>
+        </div>
+
+        <div>
+            <h2 class="counter" data-target="15">0</h2>
+            <p>Trainers</p>
+        </div>
+
+        <div>
+            <h2 class="counter" data-target="10">0</h2>
+            <p>Years Experience</p>
+        </div>
+
+    </section>
+
+    <!-- Trainers -->
+
+    <section id="trainers">
+        <h2 class="section-title hidden">Our Trainers</h2>
+
+        <div class="trainers">
+
+            <div class="trainer hidden">
+                <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e">
+                <h3>Rahul</h3>
+                <p>Strength Coach</p>
+            </div>
+
+            <div class="trainer hidden">
+                <img src="https://images.unsplash.com/photo-1571019613914-85f342c1d4b1">
+                <h3>Amit</h3>
+                <p>Fitness Trainer</p>
+            </div>
+
+            <div class="trainer hidden">
+                <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1">
+                <h3>Neha</h3>
+                <p>Yoga Expert</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Pricing -->
+
+    <section id="pricing">
+
+        <h2 class="section-title hidden">Membership</h2>
+
+        <div class="pricing">
+
+            <div class="price-card hidden">
+                <h3>Basic</h3>
+                <h2>₹999 / month</h2>
+                <p>Gym Access</p>
+                <p>Cardio Area</p>
+                <br>
+                <button class="btn">Join</button>
+            </div>
+
+            <div class="price-card hidden">
+                <h3>Standard</h3>
+                <h2>₹1999 / month</h2>
+                <p>Gym + Cardio</p>
+                <p>Trainer Support</p>
+                <br>
+                <button class="btn">Join</button>
+            </div>
+
+            <div class="price-card hidden">
+                <h3>Premium</h3>
+                <h2>₹2999 / month</h2>
+                <p>All Facilities</p>
+                <p>Personal Trainer</p>
+                <br>
+                <button class="btn">Join</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section id="contact">
+
+        <h2 class="section-title hidden">Contact Us</h2>
+
+        <form class="hidden">
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Email">
+            <textarea placeholder="Message"></textarea>
+            <button class="btn">Send Message</button>
+        </form>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Ankit Gym | All Rights Reserved</p>
+    </footer>
+
+    <script>
+
+        /* Scroll Animation */
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show")
+                }
+            })
+        })
+
+        document.querySelectorAll(".hidden").forEach(el => {
+            observer.observe(el)
+        })
+
+        /* Counter Animation */
+
+        const counters = document.querySelectorAll(".counter")
+
+        counters.forEach(counter => {
+            counter.innerText = "0"
+
+            const update = () => {
+                const target = +counter.getAttribute("data-target")
+                const c = +counter.innerText
+                const inc = target / 200
+
+                if (c < target) {
+                    counter.innerText = Math.ceil(c + inc)
+                    setTimeout(update, 10)
+                } else {
+                    counter.innerText = target
+                }
+            }
+
+            update()
+        })
+
+    </script>
+
+</body>
+
+</html>
